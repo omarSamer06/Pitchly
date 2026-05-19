@@ -12,6 +12,7 @@ import campaignsRoutes from './routes/campaigns.routes.js';
 import portalRoutes from './routes/portal.routes.js';
 import invoicesRoutes from './routes/invoices.routes.js';
 import aiRoutes from './routes/ai.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
 import { stripeWebhook } from './controllers/invoices.controller.js';
 
 const app = express();
@@ -49,6 +50,7 @@ app.use('/api/v1/campaigns', campaignsRoutes);
 app.use('/api/v1/portal', portalRoutes);
 app.use('/api/v1/invoices', invoicesRoutes);
 app.use('/api/v1/ai', aiRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

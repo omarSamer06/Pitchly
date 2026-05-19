@@ -1,0 +1,57 @@
+{
+  "collectionName": "Pitchly Phase 7 — Dashboard",
+  "requests": [
+    {
+      "name": "1. GET /dashboard/stats",
+      "method": "GET",
+      "url": "{{baseUrl}}/dashboard/stats",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "2. GET /dashboard/revenue?period=month",
+      "method": "GET",
+      "url": "{{baseUrl}}/dashboard/revenue?period=month",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "3. GET /dashboard/revenue?period=week",
+      "method": "GET",
+      "url": "{{baseUrl}}/dashboard/revenue?period=week",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "4. GET /dashboard/revenue?period=year",
+      "method": "GET",
+      "url": "{{baseUrl}}/dashboard/revenue?period=year",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "5. GET /dashboard/activity",
+      "method": "GET",
+      "url": "{{baseUrl}}/dashboard/activity",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "6. GET /dashboard/workload",
+      "method": "GET",
+      "url": "{{baseUrl}}/dashboard/workload",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "7. GET /dashboard/stats (member) expect 403",
+      "method": "GET",
+      "url": "{{baseUrl}}/dashboard/stats",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{memberToken}}" }]
+    }
+  ],
+  "environments": [
+    {
+      "name": "local",
+      "variables": [
+        { "name": "baseUrl", "value": "http://localhost:5000/api/v1" },
+        { "name": "ownerToken", "value": "" },
+        { "name": "memberToken", "value": "" }
+      ]
+    }
+  ]
+}
