@@ -1,0 +1,85 @@
+{
+  "collectionName": "Pitchly Phase 5 — Invoicing",
+  "requests": [
+    {
+      "name": "1. POST /invoices",
+      "method": "POST",
+      "url": "{{baseUrl}}/invoices",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"client\": \"{{clientId}}\",\n  \"type\": \"project\",\n  \"dueDate\": \"2026-06-30\",\n  \"lineItems\": [{ \"description\": \"Website design\", \"quantity\": 1, \"unitPrice\": 2500 }],\n  \"tax\": 0\n}"
+      }
+    },
+    {
+      "name": "2. GET /invoices",
+      "method": "GET",
+      "url": "{{baseUrl}}/invoices",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "3. GET /invoices/:id",
+      "method": "GET",
+      "url": "{{baseUrl}}/invoices/{{invoiceId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "4. PUT /invoices/:id (draft)",
+      "method": "PUT",
+      "url": "{{baseUrl}}/invoices/{{invoiceId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": { "type": "json", "raw": "{\n  \"notes\": \"Updated draft notes\"\n}" }
+    },
+    {
+      "name": "5. PUT /invoices/:id (sent) expect 403",
+      "method": "PUT",
+      "url": "{{baseUrl}}/invoices/{{sentInvoiceId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": { "type": "json", "raw": "{\n  \"notes\": \"Should fail\"\n}" }
+    },
+    {
+      "name": "6. POST /invoices/:id/send",
+      "method": "POST",
+      "url": "{{baseUrl}}/invoices/{{invoiceId}}/send",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "7. POST /invoices/:id/stripe",
+      "method": "POST",
+      "url": "{{baseUrl}}/invoices/{{invoiceId}}/stripe",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "8. GET /portal/invoices (client)",
+      "method": "GET",
+      "url": "{{baseUrl}}/portal/invoices",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }]
+    },
+    {
+      "name": "9. DELETE /invoices/:id (draft)",
+      "method": "DELETE",
+      "url": "{{baseUrl}}/invoices/{{draftInvoiceId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "10. DELETE /invoices/:id (sent) expect 403",
+      "method": "DELETE",
+      "url": "{{baseUrl}}/invoices/{{sentInvoiceId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    }
+  ],
+  "environments": [
+    {
+      "name": "local",
+      "variables": [
+        { "name": "baseUrl", "value": "http://localhost:5000/api/v1" },
+        { "name": "ownerToken", "value": "" },
+        { "name": "clientToken", "value": "" },
+        { "name": "clientId", "value": "" },
+        { "name": "invoiceId", "value": "" },
+        { "name": "draftInvoiceId", "value": "" },
+        { "name": "sentInvoiceId", "value": "" }
+      ]
+    }
+  ]
+}

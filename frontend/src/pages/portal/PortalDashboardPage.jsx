@@ -28,7 +28,11 @@ const PortalDashboardPage = () => {
         getPortalInvoices(),
       ]);
       setCampaigns(campaignsRes.data.campaigns || []);
-      setUnpaidCount((invoicesRes.data.invoices || []).length);
+      setUnpaidCount(
+        (invoicesRes.data.invoices || []).filter((i) =>
+          ['sent', 'overdue'].includes(i.status)
+        ).length
+      );
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to load dashboard');
     } finally {

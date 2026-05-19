@@ -34,3 +34,8 @@ export const getPortalInvoices = async () => {
   const { data } = await api.get('/portal/invoices');
   return data;
 };
+
+export const initiatePortalPayment = async (invoiceId) => {
+  const { data } = await api.post(`/portal/invoices/${invoiceId}/pay`);
+  return data;
+};

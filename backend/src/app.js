@@ -10,6 +10,8 @@ import clientsRoutes from './routes/clients.routes.js';
 import teamRoutes from './routes/team.routes.js';
 import campaignsRoutes from './routes/campaigns.routes.js';
 import portalRoutes from './routes/portal.routes.js';
+import invoicesRoutes from './routes/invoices.routes.js';
+import { stripeWebhook } from './controllers/invoices.controller.js';
 
 const app = express();
 
@@ -18,6 +20,14 @@ connectDB();
 app.use(helmet());
 app.use(cors());
 app.use(morgan('dev'));
+
+// Stripe requires the raw body to verify webhook signatures — must run before express.json()
+app.post(
+  '/api/v1/invoices/webhook',
+  express.raw({ type: 'application/json' }),
+  stripeWebhook
+);
+
 app.use(express.json());
 
 // Limit auth endpoints to reduce brute-force attempts
@@ -36,6 +46,7 @@ app.use('/api/v1/clients', clientsRoutes);
 app.use('/api/v1/team', teamRoutes);
 app.use('/api/v1/campaigns', campaignsRoutes);
 app.use('/api/v1/portal', portalRoutes);
+app.use('/api/v1/invoices', invoicesRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

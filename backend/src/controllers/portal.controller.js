@@ -1,5 +1,6 @@
 import Campaign from '../models/Campaign.model.js';
 import Deliverable from '../models/Deliverable.model.js';
+import Invoice from '../models/Invoice.model.js';
 import { computeDeadlineRisk, getDeliverableStats } from '../utils/deadlineRisk.js';
 import { findCampaignForClient, getClientProfileId } from '../utils/portalAccess.js';
 
@@ -271,10 +272,20 @@ export const getPortalInvoices = async (req, res) => {
     const clientId = requireClientProfile(req, res);
     if (!clientId) return;
 
+    const now = new Date();
+    await Invoice.updateMany(
+      { client: clientId, status: 'sent', dueDate: { $lt: now } },
+      { status: 'overdue' }
+    );
+
+    const invoices = await Invoice.find({ client: clientId })
+      .populate('campaign', 'title')
+      .sort({ createdAt: -1 });
+
     return res.status(200).json({
       success: true,
       message: 'Portal invoices retrieved successfully',
-      data: { invoices: [] },
+      data: { invoices },
     });
   } catch (error) {
     return res.status(500).json({

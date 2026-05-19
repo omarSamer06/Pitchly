@@ -21,7 +21,7 @@ const navItems = [
   { to: '/campaigns', label: 'Campaigns', icon: Megaphone, roles: ['owner', 'member'] },
   { to: '/clients', label: 'Clients', icon: Users, roles: ['owner'] },
   { to: '/team', label: 'Team', icon: UserCircle, roles: ['owner'] },
-  { to: '/invoices', label: 'Invoices', icon: FileText, roles: ['owner', 'member'] },
+  { to: '/invoices', label: 'Invoices', icon: FileText, roles: ['owner'] },
   { to: '/ai-assistant', label: 'AI Assistant', icon: Sparkles, roles: ['owner', 'member'] },
 ];
 

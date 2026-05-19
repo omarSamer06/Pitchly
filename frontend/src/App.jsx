@@ -18,6 +18,8 @@ import PortalLoginPage from '@/pages/portal/PortalLoginPage';
 import PortalDashboardPage from '@/pages/portal/PortalDashboardPage';
 import PortalCampaignPage from '@/pages/portal/PortalCampaignPage';
 import PortalInvoicesPage from '@/pages/portal/PortalInvoicesPage';
+import InvoicesPage from '@/pages/invoices/InvoicesPage';
+import InvoiceDetailPage from '@/pages/invoices/InvoiceDetailPage';
 
 const App = () => {
   return (
@@ -46,7 +48,10 @@ const App = () => {
                 <Route path="/clients/:id" element={<ClientDetailPage />} />
                 <Route path="/team" element={<TeamPage />} />
               </Route>
-              <Route path="/invoices" element={<DashboardPage />} />
+              <Route element={<ProtectedRoute allowedRoles={['owner']} />}>
+                <Route path="/invoices" element={<InvoicesPage />} />
+                <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
+              </Route>
               <Route path="/ai-assistant" element={<DashboardPage />} />
               <Route path="/settings" element={<DashboardPage />} />
             </Route>
