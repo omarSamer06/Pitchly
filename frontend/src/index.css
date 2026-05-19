@@ -25,6 +25,12 @@
   --danger-border: rgba(239, 68, 68, 0.3);
   --card-shadow: none;
   --stat-shadow: none;
+  --role-owner-color: #60a5fa;
+  --role-owner-bg: rgba(96, 165, 250, 0.12);
+  --role-owner-border: rgba(96, 165, 250, 0.25);
+  --role-member-color: #888;
+  --role-member-bg: rgba(255, 255, 255, 0.04);
+  --role-member-border: #2a2a2a;
 }
 
 [data-theme='light'] {
@@ -52,6 +58,12 @@
   --danger-border: rgba(220, 38, 38, 0.2);
   --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   --stat-shadow: none;
+  --role-owner-color: #2563eb;
+  --role-owner-bg: rgba(37, 99, 235, 0.1);
+  --role-owner-border: rgba(37, 99, 235, 0.25);
+  --role-member-color: #777;
+  --role-member-bg: #f5f5f3;
+  --role-member-border: #e8e8e4;
 }
 
 * {

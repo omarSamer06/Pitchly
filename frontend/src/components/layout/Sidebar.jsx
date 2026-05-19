@@ -17,12 +17,12 @@ import { useTheme } from '@/context/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 
 const navItems = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/campaigns', label: 'Campaigns', icon: Megaphone },
-  { to: '/clients', label: 'Clients', icon: Users },
-  { to: '/team', label: 'Team', icon: UserCircle },
-  { to: '/invoices', label: 'Invoices', icon: FileText },
-  { to: '/ai-assistant', label: 'AI Assistant', icon: Sparkles },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['owner', 'member'] },
+  { to: '/campaigns', label: 'Campaigns', icon: Megaphone, roles: ['owner', 'member'] },
+  { to: '/clients', label: 'Clients', icon: Users, roles: ['owner'] },
+  { to: '/team', label: 'Team', icon: UserCircle, roles: ['owner'] },
+  { to: '/invoices', label: 'Invoices', icon: FileText, roles: ['owner', 'member'] },
+  { to: '/ai-assistant', label: 'AI Assistant', icon: Sparkles, roles: ['owner', 'member'] },
 ];
 
 const getInitials = (name) => {
@@ -64,7 +64,9 @@ const Sidebar = () => {
       </div>
 
       <nav className="flex flex-1 flex-col gap-0.5 px-3">
-        {navItems.map((item, index) => {
+        {navItems
+          .filter((item) => !item.roles || item.roles.includes(user?.role))
+          .map((item, index) => {
           const Icon = item.icon;
           return (
             <motion.div

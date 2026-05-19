@@ -7,6 +7,9 @@ import AppLayout from '@/components/layout/AppLayout';
 import LoginPage from '@/pages/auth/LoginPage';
 import RegisterPage from '@/pages/auth/RegisterPage';
 import DashboardPage from '@/pages/dashboard/DashboardPage';
+import ClientsPage from '@/pages/clients/ClientsPage';
+import ClientDetailPage from '@/pages/clients/ClientDetailPage';
+import TeamPage from '@/pages/team/TeamPage';
 
 const App = () => {
   return (
@@ -21,8 +24,11 @@ const App = () => {
             <Route element={<AppLayout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/campaigns" element={<DashboardPage />} />
-              <Route path="/clients" element={<DashboardPage />} />
-              <Route path="/team" element={<DashboardPage />} />
+              <Route element={<ProtectedRoute allowedRoles={['owner']} />}>
+                <Route path="/clients" element={<ClientsPage />} />
+                <Route path="/clients/:id" element={<ClientDetailPage />} />
+                <Route path="/team" element={<TeamPage />} />
+              </Route>
               <Route path="/invoices" element={<DashboardPage />} />
               <Route path="/ai-assistant" element={<DashboardPage />} />
               <Route path="/settings" element={<DashboardPage />} />

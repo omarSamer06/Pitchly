@@ -6,6 +6,8 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
+import clientsRoutes from './routes/clients.routes.js';
+import teamRoutes from './routes/team.routes.js';
 
 const app = express();
 
@@ -28,6 +30,8 @@ const authLimiter = rateLimit({
 });
 
 app.use('/api/v1/auth', authLimiter, authRoutes);
+app.use('/api/v1/clients', clientsRoutes);
+app.use('/api/v1/team', teamRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
