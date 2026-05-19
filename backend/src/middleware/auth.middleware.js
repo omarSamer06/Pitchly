@@ -1,0 +1,41 @@
+import jwt from 'jsonwebtoken';
+import User from '../models/User.model.js';
+
+// Verify Bearer JWT and attach user to request for protected routes
+export const authMiddleware = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader?.startsWith('Bearer ')) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required',
+        data: null,
+      });
+    }
+
+    const token = authHeader.split(' ')[1];
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    const user = await User.findById(decoded.userId)
+      .select('-password')
+      .populate('agency');
+
+    if (!user || !user.isActive) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required',
+        data: null,
+      });
+    }
+
+    req.user = user;
+    next();
+  } catch {
+    return res.status(401).json({
+      success: false,
+      message: 'Authentication required',
+      data: null,
+    });
+  }
+};
