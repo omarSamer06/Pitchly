@@ -1,0 +1,67 @@
+{
+  "collectionName": "Pitchly Phase 6 — AI Features",
+  "requests": [
+    {
+      "name": "1. POST /ai/pitch (stream)",
+      "method": "POST",
+      "url": "{{baseUrl}}/ai/pitch",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"clientName\": \"Acme Corp\",\n  \"projectDescription\": \"Full rebrand and Q3 social campaign\",\n  \"budget\": \"$25,000\",\n  \"timeline\": \"8 weeks\"\n}"
+      }
+    },
+    {
+      "name": "2. POST /ai/copy (stream)",
+      "method": "POST",
+      "url": "{{baseUrl}}/ai/copy",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"type\": \"social\",\n  \"tone\": \"professional\",\n  \"topic\": \"Summer product launch\",\n  \"targetAudience\": \"Millennials\",\n  \"wordCount\": 120\n}"
+      }
+    },
+    {
+      "name": "3. POST /ai/report/:id (stream)",
+      "method": "POST",
+      "url": "{{baseUrl}}/ai/report/{{campaignId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "4. GET /ai/risk (stream)",
+      "method": "GET",
+      "url": "{{baseUrl}}/ai/risk",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }]
+    },
+    {
+      "name": "5. POST /ai/chat (stream)",
+      "method": "POST",
+      "url": "{{baseUrl}}/ai/chat",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"message\": \"What campaigns are at risk right now?\",\n  \"conversationHistory\": []\n}"
+      }
+    },
+    {
+      "name": "6. POST /ai/chat with history (stream)",
+      "method": "POST",
+      "url": "{{baseUrl}}/ai/chat",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"message\": \"Which client should I follow up with first?\",\n  \"conversationHistory\": [\n    { \"role\": \"user\", \"content\": \"What campaigns are at risk right now?\" },\n    { \"role\": \"assistant\", \"content\": \"Based on your active campaigns, the highest priority is the Acme rebrand ending soon with pending deliverables.\" }\n  ]\n}"
+      }
+    }
+  ],
+  "environments": [
+    {
+      "name": "local",
+      "variables": [
+        { "name": "baseUrl", "value": "http://localhost:5000/api/v1" },
+        { "name": "ownerToken", "value": "" },
+        { "name": "campaignId", "value": "" }
+      ]
+    }
+  ]
+}

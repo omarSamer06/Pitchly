@@ -22,7 +22,7 @@ const navItems = [
   { to: '/clients', label: 'Clients', icon: Users, roles: ['owner'] },
   { to: '/team', label: 'Team', icon: UserCircle, roles: ['owner'] },
   { to: '/invoices', label: 'Invoices', icon: FileText, roles: ['owner'] },
-  { to: '/ai-assistant', label: 'AI Assistant', icon: Sparkles, roles: ['owner', 'member'] },
+  { to: '/ai', label: 'AI Assistant', icon: Sparkles, roles: ['owner', 'member'] },
 ];
 
 const getInitials = (name) => {

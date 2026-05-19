@@ -20,6 +20,7 @@ import PortalCampaignPage from '@/pages/portal/PortalCampaignPage';
 import PortalInvoicesPage from '@/pages/portal/PortalInvoicesPage';
 import InvoicesPage from '@/pages/invoices/InvoicesPage';
 import InvoiceDetailPage from '@/pages/invoices/InvoiceDetailPage';
+import AIAssistantPage from '@/pages/ai/AIAssistantPage';
 
 const App = () => {
   return (
@@ -52,7 +53,7 @@ const App = () => {
                 <Route path="/invoices" element={<InvoicesPage />} />
                 <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
               </Route>
-              <Route path="/ai-assistant" element={<DashboardPage />} />
+              <Route path="/ai" element={<AIAssistantPage />} />
               <Route path="/settings" element={<DashboardPage />} />
             </Route>
           </Route>
