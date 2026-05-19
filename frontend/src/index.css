@@ -31,6 +31,24 @@
   --role-member-color: #888;
   --role-member-bg: rgba(255, 255, 255, 0.04);
   --role-member-border: #2a2a2a;
+  --type-copy-color: #a78bfa;
+  --type-copy-bg: rgba(167, 139, 250, 0.12);
+  --type-copy-border: rgba(167, 139, 250, 0.25);
+  --type-design-color: #60a5fa;
+  --type-design-bg: rgba(96, 165, 250, 0.12);
+  --type-design-border: rgba(96, 165, 250, 0.25);
+  --type-video-color: #f472b6;
+  --type-video-bg: rgba(244, 114, 182, 0.12);
+  --type-video-border: rgba(244, 114, 182, 0.25);
+  --type-social-color: #34d399;
+  --type-social-bg: rgba(52, 211, 153, 0.12);
+  --type-social-border: rgba(52, 211, 153, 0.25);
+  --type-email-color: #fbbf24;
+  --type-email-bg: rgba(251, 191, 36, 0.12);
+  --type-email-border: rgba(251, 191, 36, 0.25);
+  --type-other-color: #888;
+  --type-other-bg: rgba(255, 255, 255, 0.04);
+  --type-other-border: #2a2a2a;
 }
 
 [data-theme='light'] {
@@ -64,6 +82,24 @@
   --role-member-color: #777;
   --role-member-bg: #f5f5f3;
   --role-member-border: #e8e8e4;
+  --type-copy-color: #7c3aed;
+  --type-copy-bg: rgba(124, 58, 237, 0.1);
+  --type-copy-border: rgba(124, 58, 237, 0.25);
+  --type-design-color: #2563eb;
+  --type-design-bg: rgba(37, 99, 235, 0.1);
+  --type-design-border: rgba(37, 99, 235, 0.25);
+  --type-video-color: #db2777;
+  --type-video-bg: rgba(219, 39, 119, 0.1);
+  --type-video-border: rgba(219, 39, 119, 0.25);
+  --type-social-color: #059669;
+  --type-social-bg: rgba(5, 150, 105, 0.1);
+  --type-social-border: rgba(5, 150, 105, 0.25);
+  --type-email-color: #d97706;
+  --type-email-bg: rgba(217, 119, 6, 0.1);
+  --type-email-border: rgba(217, 119, 6, 0.25);
+  --type-other-color: #777;
+  --type-other-bg: #f5f5f3;
+  --type-other-border: #e8e8e4;
 }
 
 * {

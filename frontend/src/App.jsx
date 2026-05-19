@@ -10,6 +10,8 @@ import DashboardPage from '@/pages/dashboard/DashboardPage';
 import ClientsPage from '@/pages/clients/ClientsPage';
 import ClientDetailPage from '@/pages/clients/ClientDetailPage';
 import TeamPage from '@/pages/team/TeamPage';
+import CampaignsPage from '@/pages/campaigns/CampaignsPage';
+import CampaignDetailPage from '@/pages/campaigns/CampaignDetailPage';
 
 const App = () => {
   return (
@@ -23,7 +25,8 @@ const App = () => {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/campaigns" element={<DashboardPage />} />
+              <Route path="/campaigns" element={<CampaignsPage />} />
+              <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
               <Route element={<ProtectedRoute allowedRoles={['owner']} />}>
                 <Route path="/clients" element={<ClientsPage />} />
                 <Route path="/clients/:id" element={<ClientDetailPage />} />
