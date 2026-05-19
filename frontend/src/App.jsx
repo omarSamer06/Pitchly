@@ -12,6 +12,12 @@ import ClientDetailPage from '@/pages/clients/ClientDetailPage';
 import TeamPage from '@/pages/team/TeamPage';
 import CampaignsPage from '@/pages/campaigns/CampaignsPage';
 import CampaignDetailPage from '@/pages/campaigns/CampaignDetailPage';
+import PortalProtectedRoute from '@/routes/PortalProtectedRoute';
+import PortalLayout from '@/components/portal/PortalLayout';
+import PortalLoginPage from '@/pages/portal/PortalLoginPage';
+import PortalDashboardPage from '@/pages/portal/PortalDashboardPage';
+import PortalCampaignPage from '@/pages/portal/PortalCampaignPage';
+import PortalInvoicesPage from '@/pages/portal/PortalInvoicesPage';
 
 const App = () => {
   return (
@@ -22,6 +28,14 @@ const App = () => {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/portal/login" element={<PortalLoginPage />} />
+          <Route element={<PortalProtectedRoute />}>
+            <Route element={<PortalLayout />}>
+              <Route path="/portal/dashboard" element={<PortalDashboardPage />} />
+              <Route path="/portal/campaigns/:id" element={<PortalCampaignPage />} />
+              <Route path="/portal/invoices" element={<PortalInvoicesPage />} />
+            </Route>
+          </Route>
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/dashboard" element={<DashboardPage />} />

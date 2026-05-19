@@ -43,6 +43,8 @@ const deliverableSchema = new mongoose.Schema(
         },
         text: { type: String, required: true },
         fromClient: { type: Boolean, default: false },
+        // Agency-only notes stay hidden unless explicitly shared with the client
+        visibleToClient: { type: Boolean, default: false },
         createdAt: { type: Date, default: Date.now },
       },
     ],

@@ -228,7 +228,7 @@ export const addComment = async (req, res) => {
       });
     }
 
-    const { text } = req.body;
+    const { text, visibleToClient } = req.body;
     if (!text?.trim()) {
       return res.status(400).json({
         success: false,
@@ -256,6 +256,7 @@ export const addComment = async (req, res) => {
       user: req.user._id,
       text: text.trim(),
       fromClient: false,
+      visibleToClient: Boolean(visibleToClient),
       createdAt: new Date(),
     });
 

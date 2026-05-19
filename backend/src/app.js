@@ -9,6 +9,7 @@ import authRoutes from './routes/auth.routes.js';
 import clientsRoutes from './routes/clients.routes.js';
 import teamRoutes from './routes/team.routes.js';
 import campaignsRoutes from './routes/campaigns.routes.js';
+import portalRoutes from './routes/portal.routes.js';
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use('/api/v1/auth', authLimiter, authRoutes);
 app.use('/api/v1/clients', clientsRoutes);
 app.use('/api/v1/team', teamRoutes);
 app.use('/api/v1/campaigns', campaignsRoutes);
+app.use('/api/v1/portal', portalRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

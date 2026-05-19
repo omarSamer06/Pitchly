@@ -102,7 +102,8 @@ export const login = async (req, res) => {
 
     const user = await User.findOne({ email: email.toLowerCase() })
       .select('+password')
-      .populate('agency');
+      .populate('agency')
+      .populate('clientProfile', 'name email company');
 
     if (!user || !(await user.comparePassword(password))) {
       return res.status(401).json({
@@ -144,7 +145,8 @@ export const getMe = async (req, res) => {
   try {
     const user = await User.findById(req.user._id)
       .select('-password')
-      .populate('agency');
+      .populate('agency')
+      .populate('clientProfile', 'name email company');
 
     return res.status(200).json({
       success: true,

@@ -1,0 +1,95 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Pitchly Phase 4 — Client Portal",
+  "collectionId": "pitchly-phase4-portal",
+  "requests": [
+    {
+      "name": "1. Login as client",
+      "method": "POST",
+      "url": "{{baseUrl}}/auth/login",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"client@example.com\",\n  \"password\": \"YOUR_CLIENT_PASSWORD\"\n}"
+      },
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "json",
+          "action": "setto",
+          "file": "response",
+          "path": "data.token",
+          "name": "clientToken"
+        }
+      ]
+    },
+    {
+      "name": "2. GET portal campaigns",
+      "method": "GET",
+      "url": "{{baseUrl}}/portal/campaigns",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }]
+    },
+    {
+      "name": "3. GET portal campaign detail",
+      "method": "GET",
+      "url": "{{baseUrl}}/portal/campaigns/{{campaignId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }]
+    },
+    {
+      "name": "4. GET portal deliverables",
+      "method": "GET",
+      "url": "{{baseUrl}}/portal/campaigns/{{campaignId}}/deliverables",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }]
+    },
+    {
+      "name": "5. PUT approve deliverable",
+      "method": "PUT",
+      "url": "{{baseUrl}}/portal/campaigns/{{campaignId}}/deliverables/{{deliverableId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }],
+      "body": { "type": "json", "raw": "{\n  \"status\": \"approved\"\n}" }
+    },
+    {
+      "name": "6. PUT draft status (expect 403)",
+      "method": "PUT",
+      "url": "{{baseUrl}}/portal/campaigns/{{campaignId}}/deliverables/{{deliverableId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }],
+      "body": { "type": "json", "raw": "{\n  \"status\": \"draft\"\n}" }
+    },
+    {
+      "name": "7. POST portal comment",
+      "method": "POST",
+      "url": "{{baseUrl}}/portal/campaigns/{{campaignId}}/deliverables/{{deliverableId}}/comment",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }],
+      "body": { "type": "json", "raw": "{\n  \"text\": \"Please update the headline copy.\"\n}" }
+    },
+    {
+      "name": "8. GET portal invoices",
+      "method": "GET",
+      "url": "{{baseUrl}}/portal/invoices",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }]
+    },
+    {
+      "name": "9. GET agency campaigns with client token (expect 403)",
+      "method": "GET",
+      "url": "{{baseUrl}}/campaigns",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{clientToken}}" }]
+    },
+    {
+      "name": "Owner: invite portal user",
+      "method": "POST",
+      "url": "{{baseUrl}}/clients/{{clientId}}/invite-portal",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ownerToken}}" }],
+      "body": { "type": "json", "raw": "{}" }
+    }
+  ],
+  "environments": [
+    {
+      "name": "local",
+      "variables": [
+        { "name": "baseUrl", "value": "http://localhost:5000/api/v1" },
+        { "name": "campaignId", "value": "" },
+        { "name": "deliverableId", "value": "" },
+        { "name": "clientId", "value": "" }
+      ]
+    }
+  ]
+}

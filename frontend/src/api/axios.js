@@ -19,8 +19,15 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
-      if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
-        window.location.href = '/login';
+      const path = window.location.pathname;
+      const isPortal = path.startsWith('/portal');
+      const isPublic =
+        path === '/login' ||
+        path === '/register' ||
+        path === '/portal/login';
+
+      if (!isPublic) {
+        window.location.href = isPortal ? '/portal/login' : '/login';
       }
     }
     return Promise.reject(error);

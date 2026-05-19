@@ -20,6 +20,11 @@ export const updateClient = async (id, payload) => {
   return data;
 };
 
+export const invitePortalUser = async (id, payload = {}) => {
+  const { data } = await api.post(`/clients/${id}/invite-portal`, payload);
+  return data;
+};
+
 export const deleteClient = async (id) => {
   const { data } = await api.delete(`/clients/${id}`);
   return data;

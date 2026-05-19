@@ -19,7 +19,8 @@ export const authMiddleware = async (req, res, next) => {
 
     const user = await User.findById(decoded.userId)
       .select('-password')
-      .populate('agency');
+      .populate('agency')
+      .populate('clientProfile', 'name email company');
 
     if (!user || !user.isActive) {
       return res.status(401).json({
