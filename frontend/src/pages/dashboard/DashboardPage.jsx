@@ -33,6 +33,7 @@ import {
 } from '@/services/dashboardService';
 import { getInitials } from '@/utils/getInitials';
 import { deadlineRiskLabels, deadlineRiskStyles } from '@/utils/campaignStyles';
+import { DashboardPageSkeleton } from '@/components/ui/PageSkeletons';
 
 const PERIODS = [
   { key: 'week', label: 'Week' },
@@ -153,9 +154,9 @@ const DashboardPage = () => {
 
   if (isLoading && !stats) {
     return (
-      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-        Loading dashboard...
-      </p>
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+        <DashboardPageSkeleton />
+      </motion.div>
     );
   }
 

@@ -2,6 +2,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DialogFooter } from '@/components/ui/dialog';
+import LoadingButton from '@/components/ui/LoadingButton';
 
 const inputStyle = {
   background: 'var(--bg-subtle)',
@@ -221,9 +222,14 @@ const InvoiceFormFields = ({
       <button type="button" onClick={onCancel} className="rounded-lg border px-4 py-2 text-sm" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)', background: 'var(--bg-subtle)' }}>
         Cancel
       </button>
-      <button type="submit" disabled={isLoading} className="rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70" style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}>
-        {isLoading ? 'Saving...' : isEdit ? 'Update' : 'Create'}
-      </button>
+      <LoadingButton
+        type="submit"
+        isLoading={isLoading}
+        className="rounded-lg px-4 py-2 text-sm font-medium text-white"
+        style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
+      >
+        {isEdit ? 'Update' : 'Create'}
+      </LoadingButton>
     </DialogFooter>
   </>
 );

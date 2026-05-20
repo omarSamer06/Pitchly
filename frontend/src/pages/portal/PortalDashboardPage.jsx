@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 import PortalCampaignCard from '@/components/portal/PortalCampaignCard';
 import { getPortalCampaigns, getPortalInvoices } from '@/services/portalService';
+import { CampaignListSkeleton } from '@/components/ui/PageSkeletons';
 
 const fadeIn = {
   initial: { opacity: 0, y: 12 },
@@ -48,9 +49,9 @@ const PortalDashboardPage = () => {
 
   if (isLoading) {
     return (
-      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-        Loading dashboard...
-      </p>
+      <motion.div {...fadeIn}>
+        <CampaignListSkeleton />
+      </motion.div>
     );
   }
 

@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { getInitials } from '@/utils/getInitials';
 import { getClient, updateClient } from '@/services/clientService';
+import { DetailPageSkeleton } from '@/components/ui/PageSkeletons';
 
 const cardStyle = {
   background: 'var(--bg-surface)',
@@ -68,9 +69,9 @@ const ClientDetailPage = () => {
 
   if (isLoading) {
     return (
-      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-        Loading client...
-      </p>
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+        <DetailPageSkeleton />
+      </motion.div>
     );
   }
 

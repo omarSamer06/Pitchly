@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { FileText, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 import InvoiceRow from '@/components/invoices/InvoiceRow';
 import InvoiceFormModal from '@/components/invoices/InvoiceFormModal';
 import { getInvoices } from '@/services/invoiceService';
 import { INVOICE_TABS } from '@/utils/invoiceStyles';
+import EmptyState from '@/components/ui/EmptyState';
+import { InvoiceListSkeleton } from '@/components/ui/PageSkeletons';
 
 const emptyMessages = {
   all: 'No invoices yet — create your first invoice',
@@ -109,23 +111,23 @@ const InvoicesPage = () => {
         ))}
       </div>
 
-      {isLoading && (
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          Loading invoices...
-        </p>
+      {isLoading ? (
+        <InvoiceListSkeleton />
+      ) : filtered.length === 0 ? (
+        <EmptyState
+          icon={FileText}
+          title="No invoices found"
+          description={emptyMessages[tab]}
+          actionLabel={isOwner && tab === 'all' ? 'New Invoice' : undefined}
+          onAction={isOwner && tab === 'all' ? () => setModalOpen(true) : undefined}
+        />
+      ) : (
+        <div className="space-y-3">
+          {filtered.map((invoice) => (
+            <InvoiceRow key={invoice._id} invoice={invoice} />
+          ))}
+        </div>
       )}
-
-      {!isLoading && filtered.length === 0 && (
-        <p className="text-sm" style={{ color: 'var(--text-label)' }}>
-          {emptyMessages[tab]}
-        </p>
-      )}
-
-      <div className="space-y-3">
-        {filtered.map((invoice) => (
-          <InvoiceRow key={invoice._id} invoice={invoice} />
-        ))}
-      </div>
 
       <InvoiceFormModal
         open={modalOpen}

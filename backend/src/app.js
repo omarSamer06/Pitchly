@@ -3,7 +3,6 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import rateLimit from 'express-rate-limit';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
 import clientsRoutes from './routes/clients.routes.js';
@@ -14,6 +13,7 @@ import invoicesRoutes from './routes/invoices.routes.js';
 import aiRoutes from './routes/ai.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
 import { stripeWebhook } from './controllers/invoices.controller.js';
+import { errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
 
@@ -32,18 +32,7 @@ app.post(
 
 app.use(express.json());
 
-// Limit auth endpoints to reduce brute-force attempts
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 50,
-  message: {
-    success: false,
-    message: 'Too many requests, please try again later',
-    data: null,
-  },
-});
-
-app.use('/api/v1/auth', authLimiter, authRoutes);
+app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/clients', clientsRoutes);
 app.use('/api/v1/team', teamRoutes);
 app.use('/api/v1/campaigns', campaignsRoutes);
@@ -60,14 +49,7 @@ app.use((req, res) => {
   });
 });
 
-app.use((err, req, res, _next) => {
-  console.error(err.stack);
-  res.status(500).json({
-    success: false,
-    message: 'Internal server error',
-    data: null,
-  });
-});
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 

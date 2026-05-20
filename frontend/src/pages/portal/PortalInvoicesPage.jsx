@@ -5,6 +5,9 @@ import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { getPortalInvoices, initiatePortalPayment } from '@/services/portalService';
 import { invoiceStatusStyles } from '@/utils/invoiceStyles';
+import EmptyState from '@/components/ui/EmptyState';
+import { InvoiceListSkeleton } from '@/components/ui/PageSkeletons';
+import LoadingButton from '@/components/ui/LoadingButton';
 
 const fadeIn = {
   initial: { opacity: 0, y: 12 },
@@ -66,20 +69,19 @@ const PortalInvoicesPage = () => {
         Invoices
       </h1>
 
-      {isLoading && (
-        <p className="mt-6 text-sm" style={{ color: 'var(--text-muted)' }}>
-          Loading invoices...
-        </p>
-      )}
-
-      {!isLoading && invoices.length === 0 && (
-        <div className="mt-16 flex flex-col items-center text-center">
-          <FileText size={40} style={{ color: 'var(--text-label)' }} />
-          <p className="mt-4 text-sm" style={{ color: 'var(--text-label)' }}>
-            No invoices yet
-          </p>
+      {isLoading ? (
+        <div className="mt-6">
+          <InvoiceListSkeleton />
         </div>
-      )}
+      ) : invoices.length === 0 ? (
+        <div className="mt-6">
+          <EmptyState
+            icon={FileText}
+            title="No invoices yet"
+            description="When your agency sends an invoice, it will appear here."
+          />
+        </div>
+      ) : null}
 
       {!isLoading && invoices.length > 0 && (
   
@@ -111,17 +113,17 @@ const PortalInvoicesPage = () => {
                   Paid {formatDate(invoice.paidAt)}
                 </span>
               ) : ['sent', 'overdue'].includes(invoice.status) ? (
-                <button
+                <LoadingButton
                   type="button"
-                  disabled={payingId === invoice._id}
+                  isLoading={payingId === invoice._id}
                   onClick={() => handlePay(invoice._id)}
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70"
+                  className="rounded-lg px-4 py-2 text-sm font-medium text-white"
                   style={{
                     background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
                   }}
                 >
                   Pay Now
-                </button>
+                </LoadingButton>
               ) : null}
             </div>
           </div>

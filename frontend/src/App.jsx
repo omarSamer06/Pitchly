@@ -21,6 +21,7 @@ import PortalInvoicesPage from '@/pages/portal/PortalInvoicesPage';
 import InvoicesPage from '@/pages/invoices/InvoicesPage';
 import InvoiceDetailPage from '@/pages/invoices/InvoiceDetailPage';
 import AIAssistantPage from '@/pages/ai/AIAssistantPage';
+import NotFoundPage from '@/pages/NotFoundPage';
 
 const App = () => {
   return (
@@ -57,7 +58,7 @@ const App = () => {
               <Route path="/settings" element={<DashboardPage />} />
             </Route>
           </Route>
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </AuthProvider>
     </ThemeProvider>

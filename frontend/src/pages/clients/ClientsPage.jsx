@@ -6,6 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import ClientCard from '@/components/clients/ClientCard';
 import ClientFormModal from '@/components/clients/ClientFormModal';
 import { getClients } from '@/services/clientService';
+import EmptyState from '@/components/ui/EmptyState';
+import { ClientListSkeleton } from '@/components/ui/PageSkeletons';
 
 const cardStyle = {
   background: 'var(--bg-surface)',
@@ -97,35 +99,15 @@ const ClientsPage = () => {
       </div>
 
       {isLoading ? (
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          Loading clients...
-        </p>
+        <ClientListSkeleton />
       ) : filtered.length === 0 ? (
-        <div
-          className="flex flex-col items-center justify-center rounded-2xl py-16 text-center"
-          style={cardStyle}
-        >
-          <Users size={40} style={{ color: 'var(--text-label)' }} />
-          <p className="mt-4 font-medium" style={{ color: 'var(--text-primary)' }}>
-            No clients yet
-          </p>
-          <p className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
-            {search ? 'No matches for your search' : 'Add your first client to get started'}
-          </p>
-          {isOwner && !search && (
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{
-                background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-              }}
-            >
-              <Plus size={16} />
-              Add Client
-            </button>
-          )}
-        </div>
+        <EmptyState
+          icon={Users}
+          title="No clients yet"
+          description={search ? 'No matches for your search' : 'Add your first client to get started'}
+          actionLabel={isOwner && !search ? 'Add Client' : undefined}
+          onAction={isOwner && !search ? () => setModalOpen(true) : undefined}
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((client, index) => (

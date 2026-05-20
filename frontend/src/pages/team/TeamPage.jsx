@@ -6,6 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import TeamMemberCard from '@/components/team/TeamMemberCard';
 import InviteMemberModal from '@/components/team/InviteMemberModal';
 import { getTeamMembers, removeTeamMember } from '@/services/teamService';
+import EmptyState from '@/components/ui/EmptyState';
+import { TeamListSkeleton } from '@/components/ui/PageSkeletons';
 
 const cardStyle = {
   background: 'var(--bg-surface)',
@@ -73,35 +75,15 @@ const TeamPage = () => {
       </div>
 
       {isLoading ? (
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          Loading team...
-        </p>
+        <TeamListSkeleton />
       ) : members.length === 0 ? (
-        <div
-          className="flex flex-col items-center justify-center rounded-2xl py-16 text-center"
-          style={cardStyle}
-        >
-          <UserCircle size={40} style={{ color: 'var(--text-label)' }} />
-          <p className="mt-4 font-medium" style={{ color: 'var(--text-primary)' }}>
-            No team members
-          </p>
-          <p className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
-            Invite colleagues to collaborate on your agency
-          </p>
-          {isOwner && (
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{
-                background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-              }}
-            >
-              <Plus size={16} />
-              Invite Member
-            </button>
-          )}
-        </div>
+        <EmptyState
+          icon={UserCircle}
+          title="No team members"
+          description="Invite colleagues to collaborate on your agency"
+          actionLabel={isOwner ? 'Invite Member' : undefined}
+          onAction={isOwner ? () => setModalOpen(true) : undefined}
+        />
       ) : (
         <div className="flex flex-col gap-4">
           {members.map((member, index) => (

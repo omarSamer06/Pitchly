@@ -11,6 +11,7 @@ import {
   deadlineRiskStyles,
   statusStyles,
 } from '@/utils/campaignStyles';
+import { PortalCampaignSkeleton } from '@/components/ui/PageSkeletons';
 
 const fadeIn = {
   initial: { opacity: 0, y: 12 },
@@ -65,9 +66,9 @@ const PortalCampaignPage = () => {
 
   if (isLoading) {
     return (
-      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-        Loading campaign...
-      </p>
+      <motion.div {...fadeIn}>
+        <PortalCampaignSkeleton />
+      </motion.div>
     );
   }
 

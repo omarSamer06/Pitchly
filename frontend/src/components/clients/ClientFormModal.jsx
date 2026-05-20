@@ -10,6 +10,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { createClient, updateClient } from '@/services/clientService';
+import LoadingButton from '@/components/ui/LoadingButton';
 
 const inputStyle = {
   background: 'var(--bg-subtle)',
@@ -138,16 +139,16 @@ const ClientFormModal = ({ open, onOpenChange, client, onSuccess }) => {
             >
               Cancel
             </button>
-            <button
+            <LoadingButton
               type="submit"
-              disabled={isLoading}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70"
+              isLoading={isLoading}
+              className="rounded-lg px-4 py-2 text-sm font-medium text-white"
               style={{
                 background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
               }}
             >
-              {isLoading ? 'Saving...' : 'Save'}
-            </button>
+              Save
+            </LoadingButton>
           </DialogFooter>
         </form>
       </DialogContent>

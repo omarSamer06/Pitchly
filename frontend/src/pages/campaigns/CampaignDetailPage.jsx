@@ -9,6 +9,7 @@ import DeliverableBoard from '@/components/campaigns/DeliverableBoard';
 import DeliverableFormModal from '@/components/campaigns/DeliverableFormModal';
 import DeliverableModal from '@/components/campaigns/DeliverableModal';
 import { getInitials } from '@/utils/getInitials';
+import { DetailPageSkeleton } from '@/components/ui/PageSkeletons';
 import {
   deadlineRiskLabels,
   deadlineRiskStyles,
@@ -79,7 +80,11 @@ const CampaignDetailPage = () => {
   };
 
   if (isLoading) {
-    return <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Loading campaign...</p>;
+    return (
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+        <DetailPageSkeleton />
+      </motion.div>
+    );
   }
 
   if (!campaign) {

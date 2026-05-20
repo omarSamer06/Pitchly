@@ -6,6 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import CampaignCard from '@/components/campaigns/CampaignCard';
 import CampaignFormModal from '@/components/campaigns/CampaignFormModal';
 import { getCampaigns } from '@/services/campaignService';
+import EmptyState from '@/components/ui/EmptyState';
+import { CampaignListSkeleton } from '@/components/ui/PageSkeletons';
 
 const TABS = [
   { key: 'all', label: 'All' },
@@ -94,37 +96,15 @@ const CampaignsPage = () => {
       </div>
 
       {isLoading ? (
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          Loading campaigns...
-        </p>
+        <CampaignListSkeleton />
       ) : filtered.length === 0 ? (
-        <div
-          className="flex flex-col items-center justify-center rounded-2xl border py-16 text-center"
-          style={{
-            background: 'var(--bg-surface)',
-            borderColor: 'var(--border)',
-            boxShadow: 'var(--card-shadow)',
-          }}
-        >
-          <Megaphone size={40} style={{ color: 'var(--text-label)' }} />
-          <p className="mt-4 font-medium" style={{ color: 'var(--text-primary)' }}>
-            No campaigns found
-          </p>
-          <p className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
-            {emptyMessages[tab]}
-          </p>
-          {isOwner && tab === 'all' && (
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
-            >
-              <Plus size={16} />
-              New Campaign
-            </button>
-          )}
-        </div>
+        <EmptyState
+          icon={Megaphone}
+          title="No campaigns found"
+          description={emptyMessages[tab]}
+          actionLabel={isOwner && tab === 'all' ? 'New Campaign' : undefined}
+          onAction={isOwner && tab === 'all' ? () => setModalOpen(true) : undefined}
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {filtered.map((campaign, index) => (

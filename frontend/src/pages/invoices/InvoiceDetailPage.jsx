@@ -13,6 +13,7 @@ import {
   sendInvoice,
 } from '@/services/invoiceService';
 import { invoiceStatusStyles, invoiceTypeStyles } from '@/utils/invoiceStyles';
+import { DetailPageSkeleton } from '@/components/ui/PageSkeletons';
 
 const formatDate = (date) =>
   date
@@ -79,9 +80,9 @@ const InvoiceDetailPage = () => {
 
   if (isLoading) {
     return (
-      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-        Loading invoice...
-      </p>
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+        <DetailPageSkeleton />
+      </motion.div>
     );
   }
 
