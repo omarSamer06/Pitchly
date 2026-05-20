@@ -15,6 +15,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Badge } from '@/components/ui/badge';
+import { btnIcon, sidebarNav } from '@/utils/buttonClasses';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['owner', 'member'] },
@@ -38,6 +39,7 @@ const getInitials = (name) => {
 const Sidebar = () => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const themeLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
     <aside
@@ -67,28 +69,21 @@ const Sidebar = () => {
         {navItems
           .filter((item) => !item.roles || item.roles.includes(user?.role))
           .map((item, index) => {
-          const Icon = item.icon;
-          return (
-            <motion.div
-              key={item.to}
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.04, duration: 0.25 }}
-            >
-              <NavLink
-                to={item.to}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-(--bg-subtle)"
-                style={({ isActive }) => ({
-                  color: isActive ? 'var(--primary)' : 'var(--text-label)',
-                  background: isActive ? 'var(--primary-subtle)' : undefined,
-                })}
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.to}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.04, duration: 0.25 }}
               >
-                <Icon size={16} />
-                {item.label}
-              </NavLink>
-            </motion.div>
-          );
-        })}
+                <NavLink to={item.to} className={sidebarNav}>
+                  <Icon size={16} />
+                  {item.label}
+                </NavLink>
+              </motion.div>
+            );
+          })}
 
         <div className="my-2 h-px" style={{ background: 'var(--border)' }} />
 
@@ -97,14 +92,7 @@ const Sidebar = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: navItems.length * 0.04, duration: 0.25 }}
         >
-          <NavLink
-            to="/settings"
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-(--bg-subtle)"
-            style={({ isActive }) => ({
-              color: isActive ? 'var(--primary)' : 'var(--text-label)',
-              background: isActive ? 'var(--primary-subtle)' : undefined,
-            })}
-          >
+          <NavLink to="/settings" className={sidebarNav}>
             <Settings size={16} />
             Settings
           </NavLink>
@@ -118,11 +106,11 @@ const Sidebar = () => {
         <button
           type="button"
           onClick={toggleTheme}
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
-          style={{ color: 'var(--text-label)' }}
+          className={btnIcon}
+          title={themeLabel}
+          aria-label={themeLabel}
         >
           {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          {theme === 'dark' ? 'Light mode' : 'Dark mode'}
         </button>
 
         <div className="flex items-center gap-3">
@@ -156,9 +144,9 @@ const Sidebar = () => {
           <button
             type="button"
             onClick={logout}
-            className="rounded-lg p-2 transition-colors"
-            style={{ color: 'var(--text-label)' }}
+            className={btnIcon}
             title="Log out"
+            aria-label="Log out"
           >
             <LogOut size={16} />
           </button>

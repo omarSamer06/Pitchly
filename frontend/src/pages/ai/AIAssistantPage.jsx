@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useStreamingAI } from '@/hooks/useStreamingAI';
 import { getCampaigns } from '@/services/campaignService';
+import { btnPrimary } from '@/utils/buttonClasses';
 
 const inputStyle = {
   background: 'var(--bg-subtle)',
@@ -53,9 +54,6 @@ const AIAssistantPage = () => {
     load();
   }, []);
 
-  const primaryBtn =
-    'rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70';
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -94,7 +92,7 @@ const AIAssistantPage = () => {
                   <Input value={pitchForm.timeline} onChange={(e) => setPitchForm({ ...pitchForm, timeline: e.target.value })} className="rounded-lg" style={inputStyle} />
                 </div>
               </div>
-              <button type="button" disabled={pitch.isStreaming} onClick={() => pitch.startStream('/ai/pitch', pitchForm)} className={primaryBtn} style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}>Generate Pitch</button>
+              <button type="button" disabled={pitch.isStreaming} onClick={() => pitch.startStream('/ai/pitch', pitchForm)} className={btnPrimary} >Generate Pitch</button>
             </div>
             <StreamingOutput output={pitch.output} isStreaming={pitch.isStreaming} />
             {pitch.error && <p className="mt-2 text-xs" style={{ color: 'var(--danger)' }}>{pitch.error}</p>}
@@ -135,7 +133,7 @@ const AIAssistantPage = () => {
                 <Label className="mb-1 block text-xs uppercase tracking-wide" style={{ color: 'var(--text-label)' }}>Word Count (optional)</Label>
                 <Input value={copyForm.wordCount} onChange={(e) => setCopyForm({ ...copyForm, wordCount: e.target.value })} className="rounded-lg" style={inputStyle} />
               </div>
-              <button type="button" disabled={copy.isStreaming} onClick={() => copy.startStream('/ai/copy', copyForm)} className={primaryBtn} style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}>Generate Copy</button>
+              <button type="button" disabled={copy.isStreaming} onClick={() => copy.startStream('/ai/copy', copyForm)} className={btnPrimary} >Generate Copy</button>
             </div>
             <StreamingOutput output={copy.output} isStreaming={copy.isStreaming} />
             {copy.error && <p className="mt-2 text-xs" style={{ color: 'var(--danger)' }}>{copy.error}</p>}
@@ -154,7 +152,7 @@ const AIAssistantPage = () => {
                   ))}
                 </select>
               </div>
-              <button type="button" disabled={report.isStreaming || !campaignId} onClick={() => report.startStream(`/ai/report/${campaignId}`, {})} className={primaryBtn} style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}>Generate Report</button>
+              <button type="button" disabled={report.isStreaming || !campaignId} onClick={() => report.startStream(`/ai/report/${campaignId}`, {})} className={btnPrimary} >Generate Report</button>
 
             </div>
             <StreamingOutput output={report.output} isStreaming={report.isStreaming} />
@@ -164,7 +162,7 @@ const AIAssistantPage = () => {
           <div className="rounded-2xl p-5" style={cardStyle}>
             <h2 className="mb-4 font-medium" style={{ color: 'var(--text-primary)' }}>Deadline Risk Advisor</h2>
             <p className="mb-3 text-sm" style={{ color: 'var(--text-muted)' }}>Analyzes live agency campaigns for at-risk and overdue deadlines.</p>
-            <button type="button" disabled={risk.isStreaming} onClick={() => risk.startStream('/ai/risk', {}, 'GET')} className={primaryBtn} style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}>Analyze Risk</button>
+            <button type="button" disabled={risk.isStreaming} onClick={() => risk.startStream('/ai/risk', {}, 'GET')} className={btnPrimary} >Analyze Risk</button>
             <StreamingOutput output={risk.output} isStreaming={risk.isStreaming} warningTint={Boolean(risk.output && /at risk|overdue/i.test(risk.output))} />
             {risk.error && <p className="mt-2 text-xs" style={{ color: 'var(--danger)' }}>{risk.error}</p>}
           </div>

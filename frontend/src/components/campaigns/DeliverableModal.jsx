@@ -15,6 +15,7 @@ import {
   uploadDeliverableFile,
 } from '@/services/campaignService';
 import { DELIVERABLE_COLUMNS, typeStyles } from '@/utils/campaignStyles';
+import { btnDanger } from '@/utils/buttonClasses';
 
 const DeliverableModal = ({
   open,
@@ -175,12 +176,7 @@ const DeliverableModal = ({
           </div>
 
           {isOwner && (
-            <button
-              type="button"
-              onClick={handleDelete}
-              className="text-sm font-medium"
-              style={{ color: 'var(--danger)' }}
-            >
+            <button type="button" onClick={handleDelete} className={`${btnDanger} text-sm`}>
               Delete deliverable
             </button>
           )}

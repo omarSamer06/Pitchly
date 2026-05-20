@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { createClient, updateClient } from '@/services/clientService';
 import LoadingButton from '@/components/ui/LoadingButton';
+import { btnSecondary } from '@/utils/buttonClasses';
 
 const inputStyle = {
   background: 'var(--bg-subtle)',
@@ -127,26 +128,10 @@ const ClientFormModal = ({ open, onOpenChange, client, onSuccess }) => {
           </div>
 
           <DialogFooter className="gap-2 sm:justify-end">
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              className="rounded-lg border px-4 py-2 text-sm transition-colors"
-              style={{
-                borderColor: 'var(--border)',
-                color: 'var(--text-muted)',
-                background: 'var(--bg-subtle)',
-              }}
-            >
+            <button type="button" onClick={() => onOpenChange(false)} className={btnSecondary}>
               Cancel
             </button>
-            <LoadingButton
-              type="submit"
-              isLoading={isLoading}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{
-                background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-              }}
-            >
+            <LoadingButton type="submit" isLoading={isLoading}>
               Save
             </LoadingButton>
           </DialogFooter>

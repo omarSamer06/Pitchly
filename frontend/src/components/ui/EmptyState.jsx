@@ -1,3 +1,4 @@
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 const EmptyState = ({
   icon: Icon,
   title,
@@ -24,8 +25,7 @@ const EmptyState = ({
       <button
         type="button"
         onClick={onAction}
-        className="mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-        style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
+        className={btnPrimary}
       >
         {actionLabel}
       </button>

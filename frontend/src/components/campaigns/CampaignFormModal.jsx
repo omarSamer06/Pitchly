@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 import {
   Dialog,
   DialogContent,
@@ -192,15 +193,10 @@ const CampaignFormModal = ({ open, onOpenChange, campaign, onSuccess }) => {
           </div>
 
           <DialogFooter className="gap-2 sm:justify-end">
-            <button type="button" onClick={() => onOpenChange(false)} className="rounded-lg border px-4 py-2 text-sm" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)', background: 'var(--bg-subtle)' }}>
+            <button type="button" onClick={() => onOpenChange(false)} className={btnSecondary}>
               Cancel
             </button>
-            <LoadingButton
-              type="submit"
-              isLoading={isLoading}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
-            >
+            <LoadingButton type="submit" isLoading={isLoading}>
               Save
             </LoadingButton>
           </DialogFooter>

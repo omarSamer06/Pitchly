@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
+import { btnPrimary } from '@/utils/buttonClasses';
 
 const NotFoundPage = () => {
   const { user } = useAuth();
@@ -23,11 +24,7 @@ const NotFoundPage = () => {
       <p className="mt-2 text-sm" style={{ color: 'var(--text-muted)' }}>
         The page you are looking for does not exist or was moved.
       </p>
-      <Link
-        to={dashboardPath}
-        className="mt-8 inline-flex rounded-lg px-5 py-2.5 text-sm font-medium text-white"
-        style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
-      >
+      <Link to={dashboardPath} className={`${btnPrimary} mt-8`}>
         Go to Dashboard
       </Link>
     </motion.div>

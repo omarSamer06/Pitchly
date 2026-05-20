@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { inviteTeamMember } from '@/services/teamService';
 import LoadingButton from '@/components/ui/LoadingButton';
+import { btnPrimary, btnSecondary, btnIcon } from '@/utils/buttonClasses';
 
 const inputStyle = {
   background: 'var(--bg-subtle)',
@@ -85,8 +86,8 @@ const InviteMemberModal = ({ open, onOpenChange, onSuccess }) => {
               <button
                 type="button"
                 onClick={copyPassword}
-                className="rounded-lg border p-2 transition-colors"
-                style={{ borderColor: 'var(--border)', color: 'var(--text-label)' }}
+                className={`${btnIcon} border`}
+                style={{ borderColor: 'var(--border)' }}
                 title="Copy password"
               >
                 <Copy size={16} />
@@ -95,10 +96,7 @@ const InviteMemberModal = ({ open, onOpenChange, onSuccess }) => {
             <button
               type="button"
               onClick={() => handleOpenChange(false)}
-              className="w-full rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{
-                background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-              }}
+              className={`${btnPrimary} w-full`}
             >
               Done
             </button>
@@ -144,26 +142,10 @@ const InviteMemberModal = ({ open, onOpenChange, onSuccess }) => {
               A temporary password will be shown once after creation
             </p>
             <DialogFooter className="gap-2 sm:justify-end">
-              <button
-                type="button"
-                onClick={() => handleOpenChange(false)}
-                className="rounded-lg border px-4 py-2 text-sm"
-                style={{
-                  borderColor: 'var(--border)',
-                  color: 'var(--text-muted)',
-                  background: 'var(--bg-subtle)',
-                }}
-              >
+              <button type="button" onClick={() => handleOpenChange(false)} className={btnSecondary}>
                 Cancel
               </button>
-              <LoadingButton
-                type="submit"
-                isLoading={isLoading}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-white"
-                style={{
-                  background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-                }}
-              >
+              <LoadingButton type="submit" isLoading={isLoading}>
                 Invite
               </LoadingButton>
             </DialogFooter>

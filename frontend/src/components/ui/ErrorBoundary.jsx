@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { btnPrimary } from '@/utils/buttonClasses';
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -41,12 +42,7 @@ class ErrorBoundary extends Component {
             <p className="mt-2 text-sm" style={{ color: 'var(--text-muted)' }}>
               An unexpected error occurred. Refresh the page to try again.
             </p>
-            <button
-              type="button"
-              onClick={this.handleRefresh}
-              className="mt-6 rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
-            >
+            <button type="button" onClick={this.handleRefresh} className={`${btnPrimary} mt-6`}>
               Refresh page
             </button>
           </div>

@@ -1,5 +1,6 @@
 import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { btnSecondary } from '@/utils/buttonClasses';
 
 const PortalLayout = () => {
   const { user, logout } = useAuth();
@@ -49,16 +50,7 @@ const PortalLayout = () => {
           >
             Client Portal
           </span>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="rounded-lg border px-3 py-1.5 text-sm transition-opacity hover:opacity-90"
-            style={{
-              borderColor: 'var(--border)',
-              color: 'var(--text-primary)',
-              background: 'var(--bg-subtle)',
-            }}
-          >
+          <button type="button" onClick={handleLogout} className={btnSecondary}>
             Log out
           </button>
         </div>

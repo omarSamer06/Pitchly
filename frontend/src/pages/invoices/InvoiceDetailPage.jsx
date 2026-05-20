@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import InvoiceFormModal from '@/components/invoices/InvoiceFormModal';
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 import {
   createStripePaymentLink,
   deleteInvoice,
@@ -180,15 +181,15 @@ const InvoiceDetailPage = () => {
       <div className="mt-8 flex flex-wrap gap-2">
         {invoice.status === 'draft' && (
           <>
-            <button type="button" disabled={isActing} onClick={() => runAction(() => sendInvoice(id), 'Invoice sent')} className="rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70" style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}>Send Invoice</button>
-            <button type="button" onClick={() => setEditOpen(true)} className="rounded-lg border px-4 py-2 text-sm" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)', background: 'var(--bg-subtle)' }}>Edit</button>
-            <button type="button" disabled={isActing} onClick={handleDelete} className="rounded-lg border px-4 py-2 text-sm" style={{ borderColor: 'var(--danger)', color: 'var(--danger)' }}>Delete</button>
+            <button type="button" disabled={isActing} onClick={() => runAction(() => sendInvoice(id), 'Invoice sent')} className={btnPrimary}>Send Invoice</button>
+            <button type="button" onClick={() => setEditOpen(true)} className={btnSecondary}>Edit</button>
+            <button type="button" disabled={isActing} onClick={handleDelete} className={btnDanger}>Delete</button>
           </>
         )}
         {['sent', 'overdue'].includes(invoice.status) && (
           <>
-            <button type="button" disabled={isActing} onClick={() => runAction(() => createStripePaymentLink(id), 'Payment link created')} className="rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70" style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}>Create Payment Link</button>
-            <button type="button" disabled={isActing} onClick={() => runAction(() => markInvoicePaid(id), 'Marked as paid')} className="rounded-lg border px-4 py-2 text-sm" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)', background: 'var(--bg-subtle)' }}>Mark Paid</button>
+            <button type="button" disabled={isActing} onClick={() => runAction(() => createStripePaymentLink(id), 'Payment link created')} className={btnPrimary}>Create Payment Link</button>
+            <button type="button" disabled={isActing} onClick={() => runAction(() => markInvoicePaid(id), 'Marked as paid')} className={btnSecondary}>Mark Paid</button>
           </>
         )}
         {invoice.status === 'paid' && (

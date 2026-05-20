@@ -1,5 +1,6 @@
 import { Copy } from 'lucide-react';
 import { toast } from 'sonner';
+import { btnTextLink } from '@/utils/buttonClasses';
 
 const StreamingOutput = ({ output, isStreaming, warningTint = false }) => {
   const handleCopy = async () => {
@@ -26,12 +27,7 @@ const StreamingOutput = ({ output, isStreaming, warningTint = false }) => {
         {isStreaming && <span className="ml-0.5 inline-block animate-pulse">|</span>}
       </div>
       {output && !isStreaming && (
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="mt-2 inline-flex items-center gap-1 text-xs"
-          style={{ color: 'var(--primary)' }}
-        >
+        <button type="button" onClick={handleCopy} className={`${btnTextLink} mt-2`}>
           <Copy size={14} /> Copy
         </button>
       )}

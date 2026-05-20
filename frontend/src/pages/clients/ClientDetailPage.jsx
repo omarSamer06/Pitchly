@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { getInitials } from '@/utils/getInitials';
 import { getClient, updateClient } from '@/services/clientService';
 import { DetailPageSkeleton } from '@/components/ui/PageSkeletons';
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 
 const cardStyle = {
   background: 'var(--bg-surface)',
@@ -178,10 +179,7 @@ const ClientDetailPage = () => {
               type="button"
               onClick={saveNotes}
               disabled={isSavingNotes}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70"
-              style={{
-                background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-              }}
+              className={btnPrimary}
             >
               {isSavingNotes ? 'Saving...' : 'Save notes'}
             </button>
@@ -200,7 +198,7 @@ const ClientDetailPage = () => {
               type="button"
               onClick={togglePortal}
               disabled={isTogglingPortal}
-              className="rounded-lg border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-70"
+              className="btn-ghost rounded-lg px-4 py-2 text-sm font-medium"
               style={{
                 borderColor: client.portalAccess ? 'var(--success-border)' : 'var(--border)',
                 color: client.portalAccess ? 'var(--success)' : 'var(--text-muted)',

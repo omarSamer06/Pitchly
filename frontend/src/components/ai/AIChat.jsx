@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
+import { btnPrimary } from '@/utils/buttonClasses';
 
 const baseUrl = import.meta.env.VITE_API_URL;
 
@@ -203,10 +204,7 @@ const AIChat = () => {
         <button
           type="submit"
           disabled={isStreaming || !input.trim()}
-          className="self-end rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-          style={{
-            background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-          }}
+          className={`${btnPrimary} self-end`}
         >
           Send
         </button>

@@ -3,6 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DialogFooter } from '@/components/ui/dialog';
 import LoadingButton from '@/components/ui/LoadingButton';
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 
 const inputStyle = {
   background: 'var(--bg-subtle)',
@@ -128,7 +129,7 @@ const InvoiceFormFields = ({
               {formatMoney((Number(item.quantity) || 0) * (Number(item.unitPrice) || 0))}
             </div>
             <div className="col-span-1 flex justify-end">
-              <button type="button" onClick={() => setForm((p) => ({ ...p, lineItems: p.lineItems.filter((_, i) => i !== index) }))} className="rounded p-1" style={{ color: 'var(--danger)' }}>
+              <button type="button" onClick={() => setForm((p) => ({ ...p, lineItems: p.lineItems.filter((_, i) => i !== index) }))} className="btn-danger-icon">
                 <Trash2 size={14} />
               </button>
             </div>
@@ -170,7 +171,7 @@ const InvoiceFormFields = ({
               <Input type="date" value={m.dueDate} onChange={(e) => updateMilestone(index, 'dueDate', e.target.value)} className="rounded-lg text-sm" style={inputStyle} />
             </div>
             <div className="col-span-1 flex justify-end">
-              <button type="button" onClick={() => setForm((p) => ({ ...p, milestones: p.milestones.filter((_, i) => i !== index) }))} className="rounded p-1" style={{ color: 'var(--danger)' }}>
+              <button type="button" onClick={() => setForm((p) => ({ ...p, milestones: p.milestones.filter((_, i) => i !== index) }))} className="btn-danger-icon">
                 <Trash2 size={14} />
               </button>
             </div>
@@ -219,14 +220,14 @@ const InvoiceFormFields = ({
     </div>
 
     <DialogFooter className="gap-2 sm:justify-end">
-      <button type="button" onClick={onCancel} className="rounded-lg border px-4 py-2 text-sm" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)', background: 'var(--bg-subtle)' }}>
+      <button type="button" onClick={onCancel} className={btnSecondary}>
         Cancel
       </button>
       <LoadingButton
         type="submit"
         isLoading={isLoading}
         className="rounded-lg px-4 py-2 text-sm font-medium text-white"
-        style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
+        
       >
         {isEdit ? 'Update' : 'Create'}
       </LoadingButton>

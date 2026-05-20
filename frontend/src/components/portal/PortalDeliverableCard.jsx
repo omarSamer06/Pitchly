@@ -8,6 +8,7 @@ import {
 } from '@/services/portalService';
 import { typeStyles } from '@/utils/campaignStyles';
 import PortalCommentThread from './PortalCommentThread';
+import { btnPrimary, btnDanger } from '@/utils/buttonClasses';
 
 const deliverableStatusStyles = {
   in_review: {
@@ -112,10 +113,7 @@ const PortalDeliverableCard = ({ deliverable: initial, campaignId, onUpdate }) =
             type="button"
             disabled={isReviewing}
             onClick={() => handleReview('approved')}
-            className="flex-1 rounded-lg py-2 text-sm font-medium text-white disabled:opacity-70"
-            style={{
-              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-            }}
+            className={`${btnPrimary} flex-1`}
           >
             Approve
           </button>
@@ -123,12 +121,7 @@ const PortalDeliverableCard = ({ deliverable: initial, campaignId, onUpdate }) =
             type="button"
             disabled={isReviewing}
             onClick={() => handleReview('changes_requested')}
-            className="flex-1 rounded-lg border py-2 text-sm font-medium disabled:opacity-70"
-            style={{
-              borderColor: 'var(--danger)',
-              color: 'var(--danger)',
-              background: 'transparent',
-            }}
+            className={`${btnDanger} flex-1`}
           >
             Request Changes
           </button>

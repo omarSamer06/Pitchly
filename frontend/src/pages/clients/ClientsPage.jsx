@@ -8,6 +8,7 @@ import ClientFormModal from '@/components/clients/ClientFormModal';
 import { getClients } from '@/services/clientService';
 import EmptyState from '@/components/ui/EmptyState';
 import { ClientListSkeleton } from '@/components/ui/PageSkeletons';
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 
 const cardStyle = {
   background: 'var(--bg-surface)',
@@ -67,10 +68,7 @@ const ClientsPage = () => {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-            style={{
-              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-            }}
+            className={btnPrimary}
           >
             <Plus size={16} />
             Add Client

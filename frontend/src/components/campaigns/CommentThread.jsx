@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getInitials } from '@/utils/getInitials';
+import { btnPrimary } from '@/utils/buttonClasses';
 
 const formatTime = (date) =>
   new Date(date).toLocaleString(undefined, {
@@ -81,10 +82,7 @@ const CommentThread = ({ comments = [], onAddComment, isSubmitting }) => {
         <button
           type="submit"
           disabled={isSubmitting || !text.trim()}
-          className="self-end rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-70"
-          style={{
-            background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-          }}
+          className={`${btnPrimary} self-end`}
         >
           Send
         </button>

@@ -117,10 +117,6 @@ const PortalInvoicesPage = () => {
                   type="button"
                   isLoading={payingId === invoice._id}
                   onClick={() => handlePay(invoice._id)}
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-white"
-                  style={{
-                    background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-                  }}
                 >
                   Pay Now
                 </LoadingButton>

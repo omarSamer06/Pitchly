@@ -21,6 +21,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { btnPrimary, btnSecondary } from '@/utils/buttonClasses';
 
 const HERO_IMG =
   'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80';
@@ -54,19 +55,6 @@ const heroStagger = {
 const heroChild = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
-const primaryBtn =
-  'rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90';
-const primaryStyle = {
-  background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-};
-const secondaryBtn =
-  'rounded-lg border px-5 py-2.5 text-sm font-medium transition-colors';
-const secondaryStyle = {
-  borderColor: 'var(--border)',
-  background: 'var(--bg-subtle)',
-  color: 'var(--text-primary)',
 };
 
 const LandingNavbar = () => (
@@ -115,10 +103,10 @@ const LandingNavbar = () => (
         ))}
       </nav>
       <div className="flex items-center gap-3">
-        <Link to="/login" className={secondaryBtn} style={secondaryStyle}>
+        <Link to="/login" className={btnSecondary}>
           Sign in
         </Link>
-        <Link to="/register" className={primaryBtn} style={primaryStyle}>
+        <Link to="/register" className={btnPrimary}>
           Get started
         </Link>
       </div>
@@ -169,10 +157,10 @@ const HeroSection = () => (
           workspace — so your agency runs itself.
         </motion.p>
         <motion.div variants={heroChild} className="mt-8 flex flex-wrap gap-3">
-          <Link to="/register" className={primaryBtn} style={primaryStyle}>
+          <Link to="/register" className={btnPrimary}>
             Start for free →
           </Link>
-          <a href="#features" className={secondaryBtn} style={secondaryStyle}>
+          <a href="#features" className={btnSecondary}>
             View demo
           </a>
         </motion.div>
@@ -504,7 +492,7 @@ const TypewriterDemo = ({ active }) => {
         {typed}
         <span className="ml-0.5 inline-block w-0.5 animate-pulse bg-current" />
       </p>
-      <button type="button" onClick={handleCopy} className={`mt-4 ${secondaryBtn}`} style={secondaryStyle}>
+      <button type="button" onClick={handleCopy} className={`mt-4 ${btnSecondary}`}>
         {copied ? 'Copied!' : 'Copy pitch'}
       </button>
     </div>
@@ -769,11 +757,11 @@ const CTASection = () => {
             animate={isInView ? { scale: [1, 1.03, 1] } : {}}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <Link to="/register" className={primaryBtn} style={primaryStyle}>
+            <Link to="/register" className={btnPrimary}>
               Get started free →
             </Link>
           </motion.div>
-          <Link to="/login" className={secondaryBtn} style={secondaryStyle}>
+          <Link to="/login" className={btnSecondary}>
             Sign in
           </Link>
         </div>

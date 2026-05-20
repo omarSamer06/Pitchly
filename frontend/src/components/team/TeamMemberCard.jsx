@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { btnDanger } from '@/utils/buttonClasses';
 import { getInitials } from '@/utils/getInitials';
 
 const roleStyles = {
@@ -47,12 +48,7 @@ const TeamMemberCard = ({ member, currentUserId, onRemove }) => {
           {member.role}
         </Badge>
         {!isSelf && member.role !== 'owner' && (
-          <button
-            type="button"
-            onClick={() => onRemove(user._id)}
-            className="rounded-lg px-3 py-1.5 text-sm transition-colors hover:opacity-80"
-            style={{ color: 'var(--danger)' }}
-          >
+          <button type="button" onClick={() => onRemove(user._id)} className={btnDanger}>
             Remove
           </button>
         )}

@@ -34,6 +34,7 @@ import {
 import { getInitials } from '@/utils/getInitials';
 import { deadlineRiskLabels, deadlineRiskStyles } from '@/utils/campaignStyles';
 import { DashboardPageSkeleton } from '@/components/ui/PageSkeletons';
+import { btnPrimary, btnSegment } from '@/utils/buttonClasses';
 
 const PERIODS = [
   { key: 'week', label: 'Week' },
@@ -179,8 +180,7 @@ const DashboardPage = () => {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 self-start rounded-lg px-4 py-2 text-sm font-medium text-white"
-          style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
+          className={btnPrimary}
         >
           <Plus size={16} />
           New Campaign
@@ -219,7 +219,7 @@ const DashboardPage = () => {
                   key={p.key}
                   type="button"
                   onClick={() => setPeriod(p.key)}
-                  className="rounded-md px-3 py-1 text-xs font-medium transition-colors"
+                  className={btnSegment}
                   style={{
                     background: period === p.key ? 'var(--bg-surface)' : 'transparent',
                     color: period === p.key ? 'var(--text-primary)' : 'var(--text-label)',

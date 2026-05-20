@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 
 const PortalLoginPage = () => {
   const navigate = useNavigate();
@@ -111,10 +112,7 @@ const PortalLoginPage = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex w-full items-center justify-center rounded-lg py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-70"
-            style={{
-              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-            }}
+            className={btnPrimary}
           >
             {isLoading ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

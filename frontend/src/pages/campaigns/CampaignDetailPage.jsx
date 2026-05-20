@@ -10,6 +10,7 @@ import DeliverableFormModal from '@/components/campaigns/DeliverableFormModal';
 import DeliverableModal from '@/components/campaigns/DeliverableModal';
 import { getInitials } from '@/utils/getInitials';
 import { DetailPageSkeleton } from '@/components/ui/PageSkeletons';
+import { btnPrimary, btnSecondary, btnDanger, btnGhost, btnIcon, btnTab } from '@/utils/buttonClasses';
 import {
   deadlineRiskLabels,
   deadlineRiskStyles,
@@ -136,8 +137,7 @@ const CampaignDetailPage = () => {
             <button
               type="button"
               onClick={() => setAddDeliverableOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-              style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
+              className={btnPrimary}
             >
               <Plus size={16} />
               Add Deliverable

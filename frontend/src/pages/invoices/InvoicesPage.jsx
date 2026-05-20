@@ -9,6 +9,7 @@ import { getInvoices } from '@/services/invoiceService';
 import { INVOICE_TABS } from '@/utils/invoiceStyles';
 import EmptyState from '@/components/ui/EmptyState';
 import { InvoiceListSkeleton } from '@/components/ui/PageSkeletons';
+import { btnPrimary, btnTab } from '@/utils/buttonClasses';
 
 const emptyMessages = {
   all: 'No invoices yet — create your first invoice',
@@ -75,8 +76,7 @@ const InvoicesPage = () => {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-            style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
+            className={btnPrimary}
           >
             <Plus size={16} />
             New Invoice
@@ -100,7 +100,7 @@ const InvoicesPage = () => {
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className="pb-3 text-sm capitalize transition-colors"
+            className={`${btnTab} capitalize`}
             style={{
               color: tab === t.key ? 'var(--primary)' : 'var(--text-muted)',
               borderBottom: tab === t.key ? '2px solid var(--primary)' : '2px solid transparent',

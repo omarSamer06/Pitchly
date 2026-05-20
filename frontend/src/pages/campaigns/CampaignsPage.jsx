@@ -8,6 +8,7 @@ import CampaignFormModal from '@/components/campaigns/CampaignFormModal';
 import { getCampaigns } from '@/services/campaignService';
 import EmptyState from '@/components/ui/EmptyState';
 import { CampaignListSkeleton } from '@/components/ui/PageSkeletons';
+import { btnPrimary, btnTab } from '@/utils/buttonClasses';
 
 const TABS = [
   { key: 'all', label: 'All' },
@@ -69,8 +70,7 @@ const CampaignsPage = () => {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
-            style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))' }}
+            className={btnPrimary}
           >
             <Plus size={16} />
             New Campaign
@@ -84,7 +84,7 @@ const CampaignsPage = () => {
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className="pb-3 text-sm font-medium transition-colors"
+            className={btnTab}
             style={{
               color: tab === t.key ? 'var(--primary)' : 'var(--text-label)',
               borderBottom: tab === t.key ? '2px solid var(--primary)' : '2px solid transparent',
