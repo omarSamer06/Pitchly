@@ -22,6 +22,7 @@ import InvoicesPage from '@/pages/invoices/InvoicesPage';
 import InvoiceDetailPage from '@/pages/invoices/InvoiceDetailPage';
 import AIAssistantPage from '@/pages/ai/AIAssistantPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import LandingPage from '@/pages/landing/LandingPage';
 
 const App = () => {
   return (
@@ -29,7 +30,7 @@ const App = () => {
       <AuthProvider>
         <Toaster position="top-right" richColors />
         <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/portal/login" element={<PortalLoginPage />} />
